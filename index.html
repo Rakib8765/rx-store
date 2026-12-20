@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RX STORE — Premium Digital Products in Bangladesh</title>
 <meta name="description" content="RX STORE: premium digital subscriptions, AI tools and software licenses at the best price in Bangladesh. Pay with bKash, Nagad, Rocket or Binance Pay. Instant delivery.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RX STORE">
+<meta property="og:title" content="RX STORE — Premium Digital Products in Bangladesh">
+<meta property="og:description" content="87 premium digital products at BDT prices — Canva Pro, ChatGPT Plus, CapCut Pro, Microsoft Office and more. Pay with bKash, Nagad, Rocket or Binance Pay.">
+<meta property="og:url" content="https://rxstorebd.netlify.app/">
+<meta property="og:image" content="https://rxstorebd.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b5ed7%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>RX</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4f7fd;color:#0b1b33}
@@ -55,10 +63,10 @@ footer .logo{color:#fff}footer a{color:#5ec2ff;font-weight:700}
 @media(max-width:640px){header{flex-wrap:wrap}input[type=search]{order:3;flex-basis:100%}}
 </style></head><body>
 <div class="topbar">⚡ Instant Delivery • Trusted by customers across Bangladesh • bKash / Nagad / Rocket / Binance Pay</div>
-<header><div class="logo"><b>RX</b> STORE</div><input type="search" id="q" placeholder="Search Netflix, Canva, ChatGPT, Office..."><a href="https://t.me/RX_Store1_Bot" target="_blank"><button class="btn" style="background:#fff;color:#0b5ed7;border:1.5px solid #0b5ed7;box-shadow:none">Telegram Bot</button></a><button class="btn" onclick="toggleCart()">🛒 Cart (<span id="cc">0</span>)</button></header>
+<header><div class="logo"><b>RX</b> STORE</div><input type="search" id="q" placeholder="Search Canva, ChatGPT, CapCut, Office..."><a href="https://t.me/RX_Store1_Bot" target="_blank"><button class="btn" style="background:#fff;color:#0b5ed7;border:1.5px solid #0b5ed7;box-shadow:none">Telegram Bot</button></a><button class="btn" onclick="toggleCart()">🛒 Cart (<span id="cc">0</span>)</button></header>
 <section class="hero"><div class="badge">🇧🇩 Bangladesh's Premium Digital Store</div>
 <h1>Premium Subscriptions & AI Tools at <span>Unbeatable Prices</span></h1>
-<p>Netflix, Canva Pro, ChatGPT, Microsoft Office, Adobe and 80+ digital products — instant delivery, full support, pay easily with bKash, Nagad, Rocket or Binance Pay.</p>
+<p>Canva Pro, ChatGPT Plus, CapCut Pro, Microsoft Office, Adobe and 80+ digital products — instant delivery, full support, pay easily with bKash, Nagad, Rocket or Binance Pay.</p>
 <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button>
 <div class="stats"><div class="stat"><b id="st-prod">87+</b><small>Products</small></div><div class="stat"><b>⚡ Instant</b><small>Delivery</small></div><div class="stat"><b>24/7</b><small>Telegram Support</small></div><div class="stat"><b>100%</b><small>Secure Payment</small></div></div></section>
 <div class="wrap" id="shop"><h2 class="sec">🛍️ All Products</h2><p class="sub">Choose a category or search your product. Prices in BDT.</p>
@@ -120,10 +128,11 @@ function renderCart(){document.getElementById('cc').textContent=cart.reduce((a,c
 function toggleCart(open){const d=document.getElementById('drawer');const will=open===true?true:!d.classList.contains('open');d.classList.toggle('open',will);document.getElementById('ov').classList.toggle('on',will);}
 function renderPays(){document.getElementById('pay').innerHTML=pays.filter(p=>p.on).map(p=>`<option value="${p.name}">${p.name}</option>`).join('');showPay();}
 function showPay(){const p=pays.find(x=>x.name==document.getElementById('pay').value);if(p)document.getElementById('payinfo').innerHTML=`<b>${p.name}</b><br>Number/ID: <b>${p.num}</b><br>${p.info}`;}
-function checkout(){if(!cart.length)return alert('Cart is empty');
- const oid='RX-'+Date.now().toString(36).toUpperCase();
- const msg=`New Order ${oid}\n`+cart.map(c=>`${c.name} x${c.qty} = ৳${c.price*c.qty}`).join('\n')+`\nTotal: ৳${cart.reduce((a,c)=>a+c.price*c.qty,0)}\nPayment: ${document.getElementById('pay').value}\nName: ${document.getElementById('cname').value}\nPhone: ${document.getElementById('cphone').value}\nTrxID: ${document.getElementById('trxid').value}`;
- if(navigator.clipboard)navigator.clipboard.writeText(msg);
- alert('Order ID: '+oid+'\nOrder details copy hoyeche. Telegram bot e paste kore pathiye dew.');
- window.open('https://t.me/RX_Store1_Bot','_blank');}
+async function checkout(){if(!cart.length)return alert('Cart is empty');
+ const order={items:cart,payment:document.getElementById('pay').value,name:document.getElementById('cname').value,phone:document.getElementById('cphone').value,trxid:document.getElementById('trxid').value};
+ try{const r=await fetch('/api/orders?action=order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(order)});
+ const d=await r.json();if(!r.ok)throw new Error(d.error||'failed');
+ alert('✅ Order received! Order ID: '+d.id+'\nDelivery er jonno Telegram bot e message dew.');
+ cart=[];save();toggleCart(false);window.open('https://t.me/RX_Store1_Bot','_blank');
+ }catch(e){alert('Order pathate problem hoyeche. Telegram bot e direct order koro.');window.open('https://t.me/RX_Store1_Bot','_blank');}}
 </script></body></html>

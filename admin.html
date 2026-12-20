@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RX STORE Admin</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f7fd;color:#0b1b33;margin:0;padding:24px}
+.wrap{max-width:900px;margin:auto}h1{margin:0 0 6px}
+.card{background:#fff;border:1px solid #e2eaf6;border-radius:16px;padding:20px;margin:14px 0}
+input{padding:12px;border:1.5px solid #d5e0f0;border-radius:12px;font-size:16px;width:min(320px,80%)}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:#0b5ed7;color:#fff;font-weight:800}
+.badge{padding:4px 12px;border-radius:99px;font-weight:800;font-size:12px}
+.Pending{background:#fff3d6;color:#9a6a00}.Delivered{background:#e5f7ec;color:#0d8a4d}.Cancelled{background:#fdecea;color:#c0392b}
+small{color:#5a6f8d}.err{color:#c0392b;font-weight:700}
+</style></head><body><div class="wrap">
+<h1>RX STORE Admin</h1><p><small>Orders panel — <a href="/">← Back to store</a></small></p>
+<div id="gate" class="card"><p id="gate-msg">Loading...</p>
+<input type="password" id="code" placeholder="Admin code"> <button onclick="enter()">Enter</button>
+<p class="err" id="err"></p></div>
+<div id="panel" style="display:none"><button onclick="load()">↻ Refresh Orders</button> <span id="count"></span><div id="orders"></div></div>
+</div><script>
+let code=sessionStorage.getItem('rxadmin')||'',codeSet=null;
+fetch('/api/orders?action=code-status').then(r=>r.json()).then(d=>{codeSet=d.codeSet;
+ document.getElementById('gate-msg').textContent=codeSet?'Enter your admin code:':'First time: set your admin code (at least 6 characters). Remember it!';
+ if(code&&codeSet)enter();});
+async function enter(){code=document.getElementById('code').value||code;
+ if(!codeSet){const r=await fetch('/api/orders?action=set-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});
+  const d=await r.json();if(!r.ok){document.getElementById('err').textContent=d.error;return;}codeSet=true;}
+ sessionStorage.setItem('rxadmin',code);load();}
+async function load(){const r=await fetch('/api/orders?action=list',{headers:{'x-admin-code':code}});
+ const d=await r.json();if(!r.ok){document.getElementById('err').textContent=d.error||'Incorrect access code';return;}
+ document.getElementById('gate').style.display='none';document.getElementById('panel').style.display='block';
+ document.getElementById('count').textContent=d.orders.length+' orders';
+ document.getElementById('orders').innerHTML=d.orders.length?d.orders.map(o=>`
+ <div class="card"><b>${o.id}</b> <span class="badge ${o.status}">${o.status}</span> <small>${new Date(o.createdAt).toLocaleString()}</small>
+ <p>${o.items.map(i=>`${i.name} × ${i.qty} = ৳${i.price*i.qty}`).join('<br>')}</p>
+ <p><b>Total: ৳${o.total}</b> • ${o.payment}<br>Name: ${o.name} • Phone: ${o.phone} • TrxID: ${o.trxid}</p>
+ <button onclick="setStatus('${o.id}','Delivered')">✓ Delivered</button>
+ <button style="background:#5a6f8d" onclick="setStatus('${o.id}','Pending')">Pending</button>
+ <button style="background:#c0392b" onclick="setStatus('${o.id}','Cancelled')">Cancel</button></div>`).join(''):'<div class="card">No orders yet.</div>';}
+async function setStatus(id,status){await fetch('/api/orders?action=status',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({id,status})});load();}
+</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rxstorebd.netlify.app/sitemap.xml
