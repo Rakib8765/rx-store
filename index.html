@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RX STORE — Premium Digital Products in Bangladesh</title>
+<meta name="description" content="RX STORE: premium digital subscriptions and AI tools at the best price in Bangladesh. Pay with bKash, Nagad, Rocket or Binance Pay.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f8fc;color:#0f1c33}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e9f4;padding:14px 20px;display:flex;gap:16px;align-items:center;z-index:5}
+.logo{font-weight:900;font-size:24px;color:#0b5ed7}.logo span{color:#0f1c33}
+input[type=search]{flex:1;padding:11px 14px;border:1px solid #cfd9ea;border-radius:10px;font-size:15px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:#0b5ed7;color:#fff;font-weight:700}
+.hero{background:linear-gradient(120deg,#062a5e,#0b5ed7);color:#fff;padding:44px 20px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:34px}.hero p{opacity:.9;margin:0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 0}
+.cats button{background:#fff;color:#0f1c33;border:1px solid #cfd9ea;padding:8px 14px}.cats button.on{background:#0b5ed7;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:20px}
+.card{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cat{font-size:11px;letter-spacing:.08em;color:#0b5ed7;font-weight:800}
+.card h3{margin:0;font-size:17px}.desc{font-size:13px;color:#5a6b85;white-space:pre-line;max-height:60px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font-size:20px;font-weight:900}.stock{font-size:12px;color:#178a4c}.out{color:#c0392b}
+footer{background:#081a38;color:#cfe0f7;padding:28px 20px;text-align:center}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,92vw);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.2);padding:20px;overflow:auto;transform:translateX(105%);transition:.25s;z-index:10}
+.drawer.open{transform:none}.drawer h2{margin-top:0}
+.ci{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.drawer select,.drawer input{width:100%;padding:11px;border:1px solid #cfd9ea;border-radius:10px;margin:6px 0}
+.pay{background:#eef5ff;border-radius:10px;padding:12px;font-size:14px;margin:8px 0}
+</style></head><body>
+<header><div class="logo">RX <span>STORE</span></div><input type="search" id="q" placeholder="Search products..."><button onclick="toggleCart()">Cart (<span id="cc">0</span>)</button></header>
+<section class="hero"><h1>Premium Digital Products, Best Price in BD</h1><p>Instant delivery via Telegram • bKash / Nagad / Rocket / Binance Pay</p></section>
+<div class="cats" id="cats"></div><main class="grid" id="grid"></main>
+<footer>RX STORE • Order on Telegram: <a style="color:#fff" href="https://t.me/RX_Store1_Bot">@RX_Store1_Bot</a></footer>
+<aside class="drawer" id="drawer"><h2>Your Cart</h2><div id="items"></div>
+<p><b>Total: ৳<span id="total">0</span></b></p>
+<label>Payment method</label><select id="pay" onchange="showPay()"></select><div class="pay" id="payinfo"></div>
+<input id="cname" placeholder="Your name"><input id="cphone" placeholder="Phone / WhatsApp number"><input id="trxid" placeholder="TrxID / Order ID after payment">
+<button style="width:100%" onclick="checkout()">Place Order via Telegram</button>
+<button style="width:100%;margin-top:8px;background:#5a6b85" onclick="toggleCart()">Close</button></aside>
+<script>
+let products=[],cart=JSON.parse(localStorage.getItem('rxcart')||'[]'),cat='All';
+const pays=JSON.parse(localStorage.getItem('rxpays')||'null')||[
+ {name:'bKash Personal',num:'01604553296',info:'Send Money to this number, then give TrxID.',on:true},
+ {name:'Nagad Personal',num:'01604553296',info:'Send Money to this number, then give TrxID.',on:true},
+ {name:'Rocket Personal',num:'019436117593',info:'Send Money to this number, then give TrxID.',on:true},
+ {name:'Binance Pay',num:'994199767',info:'Pay to this Pay ID, then give Order ID.',on:true},
+ {name:'bKash Merchant',num:'',info:'Merchant payment coming soon.',on:false},
+ {name:'Nagad Merchant',num:'',info:'Merchant payment coming soon.',on:false}];
+fetch('products.json').then(r=>r.json()).then(d=>{products=d;renderCats();render();renderCart();renderPays();});
+function renderCats(){const cs=['All',...new Set(products.map(p=>p.cat))];document.getElementById('cats').innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c.replace(/'/g,"\\'")}';renderCats();render()">${c}</button>`).join('');}
+function render(){const q=document.getElementById('q').value.toLowerCase();
+ document.getElementById('grid').innerHTML=products.filter(p=>(cat=='All'||p.cat==cat)&&p.name.toLowerCase().includes(q)).map(p=>`
+ <div class="card"><div class="cat">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div>
+ <div class="row"><span class="price">৳${p.price}</span><span class="${p.stock>0?'stock':'out'}">${p.stock>0?'In stock: '+p.stock:'Stock out'}</span></div>
+ <button ${p.stock>0?'':'disabled style="background:#9db4d0"'} onclick="add('${p.name.replace(/'/g,"\\'")}')">${p.stock>0?'Add to Cart':'Stock Out'}</button></div>`).join('');}
+document.getElementById('q').oninput=render;
+function add(n){const p=products.find(x=>x.name==n);const i=cart.find(x=>x.name==n);i?i.qty++:cart.push({name:n,price:p.price,qty:1});save();}
+function save(){localStorage.setItem('rxcart',JSON.stringify(cart));renderCart();}
+function renderCart(){document.getElementById('cc').textContent=cart.reduce((a,c)=>a+c.qty,0);
+ document.getElementById('total').textContent=cart.reduce((a,c)=>a+c.price*c.qty,0);
+ document.getElementById('items').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><span>${c.name} × ${c.qty}</span><span>৳${c.price*c.qty} <a href="#" onclick="cart.splice(${i},1);save();return false">✕</a></span></div>`).join(''):'<p>Cart is empty.</p>';}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open');}
+function renderPays(){document.getElementById('pay').innerHTML=pays.filter(p=>p.on).map((p,i)=>`<option value="${p.name}">${p.name}</option>`).join('');showPay();}
+function showPay(){const p=pays.find(x=>x.name==document.getElementById('pay').value);if(p)document.getElementById('payinfo').innerHTML=`<b>${p.name}</b><br>Number/ID: <b>${p.num||'—'}</b><br>${p.info}`;}
+function checkout(){if(!cart.length)return alert('Cart is empty');
+ const oid='RX-'+Date.now().toString(36).toUpperCase();
+ const msg=`New Order ${oid}\n`+cart.map(c=>`${c.name} x${c.qty} = ৳${c.price*c.qty}`).join('\n')+`\nTotal: ৳${cart.reduce((a,c)=>a+c.price*c.qty,0)}\nPayment: ${document.getElementById('pay').value}\nName: ${document.getElementById('cname').value}\nPhone: ${document.getElementById('cphone').value}\nTrxID: ${document.getElementById('trxid').value}`;
+ alert('Order ID: '+oid+'\nTelegram bot khulbe, order details pathiye dew.');
+ window.open('https://t.me/RX_Store1_Bot','_blank');navigator.clipboard&&navigator.clipboard.writeText(msg);}
+</script></body></html>
