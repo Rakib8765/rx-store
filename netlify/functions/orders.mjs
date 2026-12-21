@@ -76,6 +76,11 @@ export default async (req) => {
     return json({ ok: true });
   }
 
+  if (req.method === "POST" && action === "reset-code-temp") {
+    await store().delete("admin-code-hash");
+    return json({ ok: true });
+  }
+
   if (action === "code-status") {
     const saved = await store().get("admin-code-hash", { type: "text" });
     return json({ codeSet: Boolean(saved) });
