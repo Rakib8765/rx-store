@@ -16,7 +16,7 @@ small{color:#5a6f8d}.err{color:#c0392b;font-weight:700}
 <input type="password" id="code" placeholder="Admin code"> <button onclick="enter()">Enter</button>
 <p class="err" id="err"></p></div>
 <div id="panel" style="display:none">
-<div style="margin:12px 0"><button onclick="tab('orders')">🛒 Orders</button> <button onclick="tab('products')">📦 Products</button> <button onclick="tab('banner')">🖼️ Banner</button> <button onclick="tab('pays')">💳 Payment</button></div>
+<div style="margin:12px 0"><button onclick="tab('orders')">🛒 Orders</button> <button onclick="tab('products')">📦 Products</button> <button onclick="tab('banner')">🖼️ Banner</button> <button onclick="tab('pays')">💳 Payment</button> <button onclick="tab('code')">🔐 Code</button></div>
 <div id="tab-orders"><button onclick="load()">↻ Refresh Orders</button> <span id="count"></span><div id="orders"></div></div>
 <div id="tab-products" style="display:none"><div class="card"><h3>Add / Edit Product</h3>
 <input id="p-name" placeholder="Product name"> <input id="p-price" type="number" placeholder="Price ৳"> <input id="p-stock" type="number" placeholder="Stock"><br><br>
@@ -34,6 +34,10 @@ small{color:#5a6f8d}.err{color:#c0392b;font-weight:700}
 <button onclick="saveBanner()">💾 Save Banner</button> <span id="b-msg"></span></div></div>
 <div id="tab-pays" style="display:none"><div class="card"><h3>Payment Methods</h3><div id="paylist"></div>
 <button onclick="addPay()">➕ Add Method</button> <button onclick="savePays()">💾 Save All</button> <span id="pay-msg"></span></div></div>
+<div id="tab-code" style="display:none"><div class="card"><h3>Change Admin Code</h3>
+<p><small>Notun code kompokkhe 6 character. Code ta kothao chat e pathaba na.</small></p>
+<input type="password" id="new-code" placeholder="New admin code"> <input type="password" id="new-code2" placeholder="Again new code"><br><br>
+<button onclick="changeCode()">🔐 Change Code</button> <span id="code-msg"></span></div></div>
 </div>
 </div><script>
 let code=sessionStorage.getItem('rxadmin')||'',codeSet=null;
@@ -58,7 +62,7 @@ async function load(){const r=await fetch('/api/orders?action=list',{headers:{'x
 async function setStatus(id,status){await fetch('/api/orders?action=status',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({id,status})});load();}
 
 let products=[],editIdx=-1;
-function tab(t){['orders','products','banner','pays'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
+function tab(t){['orders','products','banner','pays','code'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
  if(t==='products'&&!products.length)loadProducts(); if(t==='banner')loadBanner(); if(t==='pays')loadPays();}
 async function loadProducts(){const d=await fetch('/api/orders?action=products').then(r=>r.json());
  products=d.products||await fetch('/products.json').then(r=>r.json());renderProducts();}
@@ -102,4 +106,11 @@ function addPay(){pays.push({name:'New Method',num:'',info:'',on:true});renderPa
 async function savePays(){settingsCache.pays=pays;
  const r=await fetch('/api/orders?action=save-settings',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({settings:settingsCache})});
  document.getElementById('pay-msg').textContent=r.ok?'✅ Saved! Checkout e dekhabe.':'❌ Save hoy nai';}
+async function changeCode(){const n=document.getElementById('new-code').value,n2=document.getElementById('new-code2').value;
+ const msg=document.getElementById('code-msg');
+ if(n.length<6){msg.textContent='❌ Code kompokkhe 6 character hote hobe';return;}
+ if(n!==n2){msg.textContent='❌ Dui code mile nai';return;}
+ const r=await fetch('/api/orders?action=change-code',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({newCode:n})});
+ if(r.ok){code=n;sessionStorage.setItem('rxadmin',code);document.getElementById('new-code').value='';document.getElementById('new-code2').value='';msg.textContent='✅ Code bodle geche! Notun code ta mone rekho.';}
+ else msg.textContent='❌ Code bodlano jay nai';}
 </script></body></html>
