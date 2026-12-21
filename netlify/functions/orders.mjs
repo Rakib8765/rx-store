@@ -104,6 +104,13 @@ export default async (req) => {
     return json({ orders });
   }
 
+  if (req.method === "POST" && action === "change-code") {
+    const body = await req.json().catch(() => ({}));
+    if (!body.newCode || String(body.newCode).length < 6) return json({ error: "Code must be at least 6 characters" }, 400);
+    await store().setJSON("admin-code-hash", { hash: hash(body.newCode) });
+    return json({ ok: true });
+  }
+
   if (req.method === "POST" && action === "status") {
     const body = await req.json().catch(() => ({}));
     const key = "order:" + body.id;
