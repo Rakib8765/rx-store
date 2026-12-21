@@ -62,11 +62,11 @@ footer .logo{color:#fff}footer a{color:#5ec2ff;font-weight:700}
 .overlay.on{opacity:1;pointer-events:auto}
 @media(max-width:640px){header{flex-wrap:wrap}input[type=search]{order:3;flex-basis:100%}}
 </style></head><body>
-<div class="topbar">⚡ Instant Delivery • Trusted by customers across Bangladesh • bKash / Nagad / Rocket / Binance Pay</div>
+<div class="topbar" id="topbar">⚡ Instant Delivery • Trusted by customers across Bangladesh • bKash / Nagad / Rocket / Binance Pay</div>
 <header><div class="logo"><b>RX</b> STORE</div><input type="search" id="q" placeholder="Search Canva, ChatGPT, CapCut, Office..."><a href="https://t.me/RX_Store1_Bot" target="_blank"><button class="btn" style="background:#fff;color:#0b5ed7;border:1.5px solid #0b5ed7;box-shadow:none">Telegram Bot</button></a><button class="btn" onclick="toggleCart()">🛒 Cart (<span id="cc">0</span>)</button></header>
-<section class="hero"><div class="badge">🇧🇩 Bangladesh's Premium Digital Store</div>
-<h1>Premium Subscriptions & AI Tools at <span>Unbeatable Prices</span></h1>
-<p>Canva Pro, ChatGPT Plus, CapCut Pro, Microsoft Office, Adobe and 80+ digital products — instant delivery, full support, pay easily with bKash, Nagad, Rocket or Binance Pay.</p>
+<section class="hero" id="hero"><div class="badge" id="hero-badge">🇧🇩 Bangladesh's Premium Digital Store</div>
+<h1 id="hero-title">Premium Subscriptions & AI Tools at <span>Unbeatable Prices</span></h1>
+<p id="hero-sub">Canva Pro, ChatGPT Plus, CapCut Pro, Microsoft Office, Adobe and 80+ digital products — instant delivery, full support, pay easily with bKash, Nagad, Rocket or Binance Pay.</p>
 <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button>
 <div class="stats"><div class="stat"><b id="st-prod">87+</b><small>Products</small></div><div class="stat"><b>⚡ Instant</b><small>Delivery</small></div><div class="stat"><b>24/7</b><small>Telegram Support</small></div><div class="stat"><b>100%</b><small>Secure Payment</small></div></div></section>
 <div class="wrap" id="shop"><h2 class="sec">🛍️ All Products</h2><p class="sub">Choose a category or search your product. Prices in BDT.</p>
@@ -111,7 +111,7 @@ const groups={'🤖 AI Tools':['Muse Ai','Claude','CHAT GPT','Chatgpt Codex','GE
 '📧 Accounts & Email':['HotMail/Outlookmail',"GMAIL ACCOUNT'S",'INSTAGRAM FRESH','LINKDIN','STEAM','HEADSPACE','FARMER BASIC'],
 '🛡️ VPN & Proxy':['VPN','PROXY']};
 function groupOf(p){for(const g in groups)if(groups[g].includes(p.cat))return g;return '📦 Others';}
-fetch('products.json').then(r=>r.json()).then(d=>{products=d.map(p=>({...p,group:groupOf(p)}));document.getElementById('st-prod').textContent=d.length+'+';renderCats();render();renderCart();renderPays();});
+fetch('/api/orders?action=products').then(r=>r.json()).then(d=>d.products||fetch('products.json').then(r=>r.json())).then(d=>{products=d.map(p=>({...p,group:groupOf(p)}));document.getElementById('st-prod').textContent=d.length+'+';renderCats();render();renderCart();renderPays();});
 function renderCats(){const cs=['All',...Object.keys(groups),'📦 Others'];document.getElementById('cats').innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join('');}
 function icon(p,i){return `<div class="icon" style="background:linear-gradient(135deg,${colors[i%8]},${colors[(i+3)%8]})">${p.name.trim()[0].toUpperCase()}</div>`}
 function render(){const q=document.getElementById('q').value.toLowerCase();
@@ -135,4 +135,11 @@ async function checkout(){if(!cart.length)return alert('Cart is empty');
  alert('✅ Order received! Order ID: '+d.id+'\nDelivery er jonno Telegram bot e message dew.');
  cart=[];save();toggleCart(false);window.open('https://t.me/RX_Store1_Bot','_blank');
  }catch(e){alert('Order pathate problem hoyeche. Telegram bot e direct order koro.');window.open('https://t.me/RX_Store1_Bot','_blank');}}
+fetch('/api/orders?action=settings').then(r=>r.json()).then(({settings})=>{if(!settings)return;
+ if(settings.topbar)document.getElementById('topbar').textContent=settings.topbar;
+ if(settings.badge)document.getElementById('hero-badge').textContent=settings.badge;
+ if(settings.title)document.getElementById('hero-title').innerHTML=settings.title;
+ if(settings.subtitle)document.getElementById('hero-sub').textContent=settings.subtitle;
+ if(settings.bannerImage)document.getElementById('hero').style.background=`linear-gradient(rgba(4,18,46,.72),rgba(4,18,46,.72)),url(${settings.bannerImage}) center/cover`;
+}).catch(()=>{});
 </script></body></html>
