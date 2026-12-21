@@ -39,9 +39,9 @@ async function notify(order) {
 
 async function checkAdmin(req) {
   const code = req.headers.get("x-admin-code") || "";
-  const saved = await store().get("admin-code-hash", { type: "text" });
+  const saved = await store().get("admin-code-hash", { type: "json" });
   if (!saved) return { first: true };
-  return { ok: hash(code) === saved };
+  return { ok: hash(code) === saved.hash };
 }
 
 export default async (req) => {
@@ -68,11 +68,11 @@ export default async (req) => {
   }
 
   if (req.method === "POST" && action === "set-code") {
-    const saved = await store().get("admin-code-hash", { type: "text" });
+    const saved = await store().get("admin-code-hash", { type: "json" });
     if (saved) return json({ error: "Code already set" }, 400);
     const body = await req.json().catch(() => ({}));
     if (!body.code || String(body.code).length < 6) return json({ error: "Code must be at least 6 characters" }, 400);
-    await store().set("admin-code-hash", hash(body.code));
+    await store().setJSON("admin-code-hash", { hash: hash(body.code) });
     return json({ ok: true });
   }
 
@@ -82,7 +82,7 @@ export default async (req) => {
   }
 
   if (action === "code-status") {
-    const saved = await store().get("admin-code-hash", { type: "text" });
+    const saved = await store().get("admin-code-hash", { type: "json" });
     return json({ codeSet: Boolean(saved) });
   }
 
