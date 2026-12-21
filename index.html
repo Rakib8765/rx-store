@@ -36,7 +36,7 @@ h2.sec{font-size:28px;margin:44px 0 6px;letter-spacing:-.5px}.sub{color:#5a6f8d;
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;padding:22px 0 10px}
 .card{background:#fff;border:1px solid #e2eaf6;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(4,30,80,.13)}
-.icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff}
+.icon{width:100%;height:150px;border-radius:15px;display:grid;place-items:center;font-size:64px;font-weight:900;color:#fff}
 .cat{font-size:11px;letter-spacing:.1em;color:#0b5ed7;font-weight:800;text-transform:uppercase}
 .card h3{margin:0;font-size:17px;line-height:1.3}
 .desc{font-size:13px;color:#5a6f8d;white-space:pre-line;max-height:58px;overflow:hidden;line-height:1.45}
@@ -142,7 +142,7 @@ const groups={'AI Tools':['Muse Ai','Claude','CHAT GPT','Chatgpt Codex','GEMINI'
 function groupOf(p){for(const g in groups)if(groups[g].includes(p.cat))return g;return 'Software';}
 fetch('/api/orders?action=products').then(r=>r.json()).then(d=>d.products||fetch('products.json').then(r=>r.json())).then(d=>{products=d.map(p=>({...p,group:groupOf(p)}));renderCats();render();renderCart();renderPays();document.getElementById('best-grid').innerHTML=[...products].filter(p=>p.stock>0).sort((a,b)=>a.price-b.price).slice(0,4).map((p,i)=>card(p,i)).join('');});
 function renderCats(){const cs=['All',...Object.keys(groups)];document.getElementById('cats').innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join('');}
-function icon(p,i){if(p.img)return `<img src="${p.img}" style="width:54px;height:54px;border-radius:15px;object-fit:cover">`;return `<div class="icon" style="background:linear-gradient(135deg,${colors[i%8]},${colors[(i+3)%8]})">${p.name.trim()[0].toUpperCase()}</div>`}
+function icon(p,i){if(p.img)return `<img src="${p.img}" style="width:100%;height:150px;border-radius:15px;object-fit:cover">`;return `<div class="icon" style="background:linear-gradient(135deg,${colors[i%8]},${colors[(i+3)%8]})">${p.name.trim()[0].toUpperCase()}</div>`}
 function card(p,i){return `<div class="card">${icon(p,i)}<div class="cat">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="row"><span class="price">৳${p.price}</span><span class="${p.stock>0?'stock':'stock out'}">${p.stock>0?'✓ In stock':'✕ Stock out'}</span></div><button class="btn" ${p.stock>0?'':'disabled'} onclick="add('${p.name.replace(/'/g,"\\'")}')">${p.stock>0?'Add':'Sold out'}</button></div>`}
 function render(){const q=document.getElementById('q').value.toLowerCase();
  document.getElementById('grid').innerHTML=products.filter(p=>(cat=='All'||p.group==cat)&&(p.name+' '+p.cat).toLowerCase().includes(q)).map((p,i)=>`
