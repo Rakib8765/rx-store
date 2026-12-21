@@ -81,6 +81,15 @@ export default async (req) => {
     return json({ codeSet: Boolean(saved) });
   }
 
+  if (action === "products") {
+    const saved = await store().get("products", { type: "json" });
+    return json({ products: saved || null });
+  }
+  if (action === "settings") {
+    const saved = await store().get("settings", { type: "json" });
+    return json({ settings: saved || {} });
+  }
+
   const auth = await checkAdmin(req);
   if (!auth.ok) return json({ error: "Incorrect access code" }, 401);
 
@@ -103,6 +112,18 @@ export default async (req) => {
     order.status = body.status || order.status;
     await store().setJSON(key, order);
     return json({ ok: true, order });
+  }
+
+  if (req.method === "POST" && action === "save-products") {
+    const body = await req.json().catch(() => ({}));
+    if (!Array.isArray(body.products)) return json({ error: "products required" }, 400);
+    await store().setJSON("products", body.products);
+    return json({ ok: true, count: body.products.length });
+  }
+  if (req.method === "POST" && action === "save-settings") {
+    const body = await req.json().catch(() => ({}));
+    await store().setJSON("settings", body.settings || {});
+    return json({ ok: true });
   }
 
   return json({ error: "Not found" }, 404);
