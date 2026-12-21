@@ -81,40 +81,43 @@ footer{background:#fbfcfe;color:#5a6f8d;border-top:1px solid #e2eaf6;text-align:
 footer .logo{color:#0a1633}
 @media(max-width:820px){.hero-in{grid-template-columns:1fr}}
 </style></head><body>
-<div class="topbar" id="topbar">⚡ Instant Delivery • Trusted by customers across Bangladesh • bKash / Nagad / Rocket / Binance Pay</div>
-<header><div class="logo"><span class="logo-mark">RX</span>RX STORE</div><input type="search" id="q" placeholder="Search ChatGPT, Canva, Windows..."><a href="https://t.me/RX_Store1_Bot" target="_blank"><button class="btn" style="background:#fff;color:#0b5ed7;border:1.5px solid #0b5ed7;box-shadow:none">Telegram Bot</button></a><button class="btn" onclick="toggleCart()">🛒 Cart (<span id="cc">0</span>)</button></header>
+<div class="topbar" id="topbar" style="display:none"></div>
+<header><div class="logo"><span class="logo-mark">RX</span>RX STORE</div><input type="search" id="q" placeholder="Search ChatGPT, Netflix, Windows..."><button class="btn" style="background:#071633;box-shadow:none;border-radius:50%;width:48px;height:48px;padding:0" onclick="toggleCart()">🛒<span id="cc" style="background:#0b5ed7;border-radius:99px;padding:1px 7px;font-size:12px">0</span></button></header>
 <section class="hero" id="hero"><div class="hero-in"><div>
 <div class="badge" id="hero-badge">● Telegram delivery is live</div>
 <h1 id="hero-title">Digital Products, <span>Instant Delivery</span> in Bangladesh</h1>
 <p id="hero-sub">AI tools, streaming, licenses and gift cards. Pay with bKash or Nagad, drop your Order ID to @RX_Store1_Bot, and your product lands in your Telegram in minutes.</p>
 <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now →</button>
 <button class="btn" style="background:#fff;color:#0a1633;border:1.5px solid #d5e0f0;box-shadow:none" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button>
-<div class="stats" style="justify-content:flex-start"><div class="stat" style="background:#fff;border-color:#e2eaf6"><b id="st-prod">87+</b><small>Products</small></div><div class="stat" style="background:#fff;border-color:#e2eaf6"><b>~7 min</b><small>Delivery</small></div><div class="stat" style="background:#fff;border-color:#e2eaf6"><b>24/7</b><small>Support</small></div></div></div>
+</div>
 <div class="tgcard"><b>@RX_Store1_Bot</b> <small style="color:#0d8a4d">● online</small>
 <div class="msg"><b>Order RX-48213</b><br>Payment verified. Here is your ChatGPT Plus access. Enjoy.<br><small>delivered in 4m 12s</small></div>
 <a href="https://t.me/RX_Store1_Bot" target="_blank"><button class="btn" style="width:100%">Open Telegram Bot</button></a></div>
 </div></section>
-<div class="marquee"><div>CHATGPT PLUS / CANVA PRO / CAPCUT PRO / OFFICE 365 / ADOBE / SPOTIFY / YOUTUBE PREMIUM / CLAUDE AI / GEMINI / NORDVPN /&nbsp;CHATGPT PLUS / CANVA PRO / CAPCUT PRO / OFFICE 365 / ADOBE / SPOTIFY / YOUTUBE PREMIUM / CLAUDE AI / GEMINI / NORDVPN /&nbsp;</div></div>
+<div class="marquee"><div>CHATGPT PLUS / NETFLIX / SPOTIFY / WINDOWS 11 PRO / OFFICE 365 / CANVA PRO / NORDVPN / GOOGLE PLAY / MIDJOURNEY / YOUTUBE PREMIUM /&nbsp;CHATGPT PLUS / NETFLIX / SPOTIFY / WINDOWS 11 PRO / OFFICE 365 / CANVA PRO / NORDVPN / GOOGLE PLAY / MIDJOURNEY / YOUTUBE PREMIUM /&nbsp;</div></div>
 <section class="best"><div class="wrap"><h2 class="sec" style="color:#fff;margin-top:0">Best value right now</h2><div class="grid" id="best-grid"></div></div></section>
-<div class="wrap" id="shop"><h2 class="sec">🛍️ All Products</h2><p class="sub">Choose a category or search your product. Prices in BDT.</p>
+<div class="wrap" id="shop"><h2 class="sec">All products</h2>
 <div class="cats" id="cats"></div><main class="grid" id="grid"></main>
-<h2 class="sec">Why people in Dhaka, Chattogram and beyond buy here</h2><p class="sub">We make premium digital products affordable for everyone in Bangladesh.</p>
-<div class="why">
-<div><div class="ic">⚡</div><h3>Instant Delivery</h3><p>Payment confirm holei product Telegram e pathiye dewa hoy. Besirvag order 5-15 minute ei delivery.</p></div>
-<div><div class="ic">💰</div><h3>Best Price in BD</h3><p>Official price er cheye onek kom dame premium subscription. Student der jonno perfect.</p></div>
-<div><div class="ic">🛡️</div><h3>Replacement Warranty</h3><p>Product e problem hole replacement ba support — amra customer satisfaction e biswas kori.</p></div>
-<div><div class="ic">💬</div><h3>24/7 Support</h3><p>Telegram bot e message dilei support. Order, delivery, jekono proshno — amra achi.</p></div></div>
-<h2 class="sec">💳 Payment Methods</h2><p class="sub">Checkout e payment method select korlei number dekhabe.</p>
-<div class="payments"><span style="color:#e2136e">bKash</span><span style="color:#f6921e">Nagad</span><span style="color:#8c3494">Rocket</span><span style="color:#b8860b">Binance Pay</span></div>
-<h2 class="sec">❓ Frequently Asked Questions</h2>
+<h2 class="sec" id="how">Why people in Dhaka, Chattogram and beyond buy here</h2>
+<div class="why"><div><div class="ic" style="font-size:52px;font-weight:900;color:#0b5ed7">~7 min</div><p>median time from payment to delivery on Telegram, even at 2 a.m.</p></div>
+<div><h3>Genuine and warrantied</h3><p>Every product is tested before delivery. If it fails in the warranty period, we replace it.</p></div>
+<div><h3>Local payments</h3><p>bKash, Nagad, Rocket — no card needed.</p></div>
+<div><h3>Real humans</h3><p>Support via @RX_Store1_Bot, 7 days a week.</p></div>
+<div><h3>Fair BDT prices</h3><p>No dollar conversion surprises.</p></div></div>
+<div class="why"><div><b>01</b><h3>Add to cart and send payment</h3></div><div><b>02</b><h3>Paste your Transaction ID</h3></div><div><b>03</b><h3>Message @RX_Store1_Bot your Order ID</h3></div></div>
+<h2 class="sec">Pay the way you already do</h2><p class="sub">Live list of methods we accept today.</p>
+<div class="payments"><span>bKash Personal<br><small>Personal</small></span><span>Nagad Personal<br><small>Personal</small></span><span>Rocket Personal<br><small>Personal</small></span><span>Binance Pay<br><small>Pay ID</small></span></div>
+<h2 class="sec">Questions, answered</h2>
 <details><summary>Order korbo kivabe?</summary><p>Product cart e add kore checkout e payment method select koro, number e Send Money kore TrxID diye order place koro. Telegram bot e order details pathiye dilei delivery peye jaba.</p></details>
 <details><summary>Delivery pete koto somoy lagbe?</summary><p>Payment verify howar por sadharonoto 5-15 minute. Rate ba busy time e ektu besi lagte pare.</p></details>
 <details><summary>Product kaj na korle ki hobe?</summary><p>Telegram bot e screenshot soho message dew. Warranty period er moddhe problem hole replacement dewa hobe.</p></details>
 <details><summary>Payment ki safe?</summary><p>Ha, bKash/Nagad/Rocket/Binance Pay — sob trusted method. Payment er por TrxID ta rekhe dio proof hisebe.</p></details>
 </div>
-<footer><div class="logo"><b style="color:#5ec2ff">RX</b> STORE</div>
-<p>Premium digital products for Bangladesh.<br>Order & support: <a href="https://t.me/RX_Store1_Bot" target="_blank">@RX_Store1_Bot</a></p>
-<p style="opacity:.6;font-size:13px">© 2026 RX STORE. All rights reserved.</p></footer>
+<footer><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px">
+<div><div class="logo"><span class="logo-mark">RX</span>RX STORE</div><p>Digital products for Bangladesh, delivered on Telegram in minutes.</p></div>
+<div><b>SUPPORT</b><p><a href="https://t.me/RX_Store1_Bot">@RX_Store1_Bot</a><br>Daily, 9 a.m. to 1 a.m. (BST)</p></div>
+<div><b>CATEGORIES</b><p>AI Tools<br>Streaming<br>Software<br>Windows & Office<br>VPN<br>Gift Cards</p></div></div>
+<div class="wrap" style="display:flex;justify-content:space-between;border-top:1px solid #e2eaf6;padding-top:18px;margin-top:24px"><span>© 2026 RX STORE</span><a href="/admin">Admin</a></div></footer>
 <div class="overlay" id="ov" onclick="toggleCart()"></div>
 <aside class="drawer" id="drawer"><h2>🛒 Your Cart</h2><div id="items"></div>
 <p style="font-size:18px"><b>Total: ৳<span id="total">0</span></b></p>
@@ -130,16 +133,15 @@ let pays=[
  {name:'Rocket Personal',num:'019436117593',info:'Send Money to this number, then give the TrxID.',on:true},
  {name:'Binance Pay',num:'994199767',info:'Pay to this Pay ID, then give the Order ID.',on:true}];
 const colors=['#0b5ed7','#7c3aed','#e2136e','#f6921e','#0d8a4d','#0891b2','#dc2626','#4f46e5'];
-const groups={'🤖 AI Tools':['Muse Ai','Claude','CHAT GPT','Chatgpt Codex','GEMINI','Kimi/DeepSeek','GROK+CURSOR','BOLT NEW','LOVABLE','MAGIC PATTERNS','BEAUTIFUL AI','ARIZE PRO','WISPR FLOW','ELEVENLABS','ELEVEN READER ULTRA','HIGGSFIELD','KLING STANDARD'],
-'🎬 Streaming & Music':['CRUNCHYROLL','PRIME VEDIO','APPLE MUSIC','SPOTIFY','TIDAL PREMIUM'],
-'🎨 Design & Video':['CANVA','Capcut','ADOBE EXPRESS','FIGMA PRO','AUTODESK'],
-'💼 Productivity':['MICROSOFT','NOTION','GRAMMARLY PRO','ILOVE PDF','AIRTABLE','MIRO EDU','JETBRAINS','UNITY'],
-'🎓 Education':['UDEMY PERSONAL','COURSERA','EDX PREMIUM','DUOLINGO','UNED STUDENT EMAIL','MESHY PRO'],
-'📧 Accounts & Email':['HotMail/Outlookmail',"GMAIL ACCOUNT'S",'INSTAGRAM FRESH','LINKDIN','STEAM','HEADSPACE','FARMER BASIC'],
-'🛡️ VPN & Proxy':['VPN','PROXY']};
-function groupOf(p){for(const g in groups)if(groups[g].includes(p.cat))return g;return '📦 Others';}
-fetch('/api/orders?action=products').then(r=>r.json()).then(d=>d.products||fetch('products.json').then(r=>r.json())).then(d=>{products=d.map(p=>({...p,group:groupOf(p)}));document.getElementById('st-prod').textContent=d.length+'+';renderCats();render();renderCart();renderPays();document.getElementById('best-grid').innerHTML=[...products].filter(p=>p.stock>0).sort((a,b)=>a.price-b.price).slice(0,4).map((p,i)=>card(p,i)).join('');});
-function renderCats(){const cs=['All',...Object.keys(groups),'📦 Others'];document.getElementById('cats').innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join('');}
+const groups={'AI Tools':['Muse Ai','Claude','CHAT GPT','Chatgpt Codex','GEMINI','Kimi/DeepSeek','GROK+CURSOR','BOLT NEW','LOVABLE','MAGIC PATTERNS','BEAUTIFUL AI','ARIZE PRO','WISPR FLOW','ELEVENLABS','ELEVEN READER ULTRA','HIGGSFIELD','KLING STANDARD'],
+'Streaming':['CRUNCHYROLL','PRIME VEDIO','APPLE MUSIC','SPOTIFY','TIDAL PREMIUM'],
+'Software':['CANVA','Capcut','ADOBE EXPRESS','FIGMA PRO','AUTODESK','HotMail/Outlookmail',"GMAIL ACCOUNT'S",'INSTAGRAM FRESH','LINKDIN','STEAM','HEADSPACE','FARMER BASIC'],
+'Windows & Office':['MICROSOFT','NOTION','GRAMMARLY PRO','ILOVE PDF','AIRTABLE','MIRO EDU','JETBRAINS','UNITY'],
+'Gift Cards':['UDEMY PERSONAL','COURSERA','EDX PREMIUM','DUOLINGO','UNED STUDENT EMAIL','MESHY PRO'],
+'VPN':['VPN','PROXY']};
+function groupOf(p){for(const g in groups)if(groups[g].includes(p.cat))return g;return 'Software';}
+fetch('/api/orders?action=products').then(r=>r.json()).then(d=>d.products||fetch('products.json').then(r=>r.json())).then(d=>{products=d.map(p=>({...p,group:groupOf(p)}));renderCats();render();renderCart();renderPays();document.getElementById('best-grid').innerHTML=[...products].filter(p=>p.stock>0).sort((a,b)=>a.price-b.price).slice(0,4).map((p,i)=>card(p,i)).join('');});
+function renderCats(){const cs=['All',...Object.keys(groups)];document.getElementById('cats').innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join('');}
 function icon(p,i){if(p.img)return `<img src="${p.img}" style="width:54px;height:54px;border-radius:15px;object-fit:cover">`;return `<div class="icon" style="background:linear-gradient(135deg,${colors[i%8]},${colors[(i+3)%8]})">${p.name.trim()[0].toUpperCase()}</div>`}
 function card(p,i){return `<div class="card">${icon(p,i)}<div class="cat">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="row"><span class="price">৳${p.price}</span><span class="${p.stock>0?'stock':'stock out'}">${p.stock>0?'✓ In stock':'✕ Stock out'}</span></div><button class="btn" ${p.stock>0?'':'disabled'} onclick="add('${p.name.replace(/'/g,"\\'")}')">${p.stock>0?'Add':'Sold out'}</button></div>`}
 function render(){const q=document.getElementById('q').value.toLowerCase();
