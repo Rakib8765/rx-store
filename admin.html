@@ -16,10 +16,11 @@ small{color:#5a6f8d}.err{color:#c0392b;font-weight:700}
 <input type="password" id="code" placeholder="Admin code"> <button onclick="enter()">Enter</button>
 <p class="err" id="err"></p></div>
 <div id="panel" style="display:none">
-<div style="margin:12px 0"><button onclick="tab('orders')">🛒 Orders</button> <button onclick="tab('products')">📦 Products</button> <button onclick="tab('banner')">🖼️ Banner</button></div>
+<div style="margin:12px 0"><button onclick="tab('orders')">🛒 Orders</button> <button onclick="tab('products')">📦 Products</button> <button onclick="tab('banner')">🖼️ Banner</button> <button onclick="tab('pays')">💳 Payment</button></div>
 <div id="tab-orders"><button onclick="load()">↻ Refresh Orders</button> <span id="count"></span><div id="orders"></div></div>
 <div id="tab-products" style="display:none"><div class="card"><h3>Add / Edit Product</h3>
 <input id="p-name" placeholder="Product name"> <input id="p-price" type="number" placeholder="Price ৳"> <input id="p-stock" type="number" placeholder="Stock"><br><br>
+<input id="p-img" placeholder="Image URL (optional)" style="width:min(420px,90%)"><br><br>
 <input id="p-cat" placeholder="Category (e.g. AI Tools)" style="width:min(420px,90%)"><br><br>
 <textarea id="p-desc" placeholder="Description" rows="3" style="width:95%;padding:12px;border:1.5px solid #d5e0f0;border-radius:12px"></textarea><br>
 <button onclick="saveProduct()">💾 Save Product</button> <span id="p-msg"></span></div>
@@ -31,6 +32,8 @@ small{color:#5a6f8d}.err{color:#c0392b;font-weight:700}
 <p><small>Subtitle</small><br><textarea id="b-sub" rows="3" style="width:95%;padding:12px;border:1.5px solid #d5e0f0;border-radius:12px"></textarea></p>
 <p><small>Banner image URL (khali rakhle default)</small><br><input id="b-img" style="width:95%" placeholder="https://..."></p>
 <button onclick="saveBanner()">💾 Save Banner</button> <span id="b-msg"></span></div></div>
+<div id="tab-pays" style="display:none"><div class="card"><h3>Payment Methods</h3><div id="paylist"></div>
+<button onclick="addPay()">➕ Add Method</button> <button onclick="savePays()">💾 Save All</button> <span id="pay-msg"></span></div></div>
 </div>
 </div><script>
 let code=sessionStorage.getItem('rxadmin')||'',codeSet=null;
@@ -55,8 +58,8 @@ async function load(){const r=await fetch('/api/orders?action=list',{headers:{'x
 async function setStatus(id,status){await fetch('/api/orders?action=status',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({id,status})});load();}
 
 let products=[],editIdx=-1;
-function tab(t){['orders','products','banner'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
- if(t==='products'&&!products.length)loadProducts(); if(t==='banner')loadBanner();}
+function tab(t){['orders','products','banner','pays'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
+ if(t==='products'&&!products.length)loadProducts(); if(t==='banner')loadBanner(); if(t==='pays')loadPays();}
 async function loadProducts(){const d=await fetch('/api/orders?action=products').then(r=>r.json());
  products=d.products||await fetch('/products.json').then(r=>r.json());renderProducts();}
 function renderProducts(){const q=(document.getElementById('p-search').value||'').toLowerCase();
@@ -64,11 +67,11 @@ function renderProducts(){const q=(document.getElementById('p-search').value||''
  `<div class="card"><b>${p.name}</b> — ৳${p.price} • Stock ${p.stock} • ${p.cat||''}<br>
  <button onclick="editProduct(${i})">✏️ Edit</button> <button style="background:#c0392b" onclick="delProduct(${i})">🗑️ Delete</button></div>`).join('');}
 function editProduct(i){editIdx=i;const p=products[i];
- ['name','price','stock','cat','desc'].forEach(k=>document.getElementById('p-'+k).value=p[k]||'');window.scrollTo(0,0);}
+ ['name','price','stock','cat','desc','img'].forEach(k=>document.getElementById('p-'+k).value=p[k]||'');window.scrollTo(0,0);}
 async function pushProducts(){const r=await fetch('/api/orders?action=save-products',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({products})});
  return r.ok;}
 async function saveProduct(){const p={name:document.getElementById('p-name').value.trim(),price:+document.getElementById('p-price').value||0,
- stock:+document.getElementById('p-stock').value||0,cat:document.getElementById('p-cat').value.trim()||'Others',desc:document.getElementById('p-desc').value};
+ stock:+document.getElementById('p-stock').value||0,cat:document.getElementById('p-cat').value.trim()||'Others',desc:document.getElementById('p-desc').value,img:document.getElementById('p-img').value.trim()};
  if(!p.name)return alert('Product name dew');
  if(editIdx>=0)products[editIdx]=p;else products.unshift(p);editIdx=-1;
  document.getElementById('p-msg').textContent=await pushProducts()?'✅ Saved! Site e dekhabe.':'❌ Save hoy nai';renderProducts();}
@@ -77,8 +80,26 @@ async function loadBanner(){const d=await fetch('/api/orders?action=settings').t
  document.getElementById('b-topbar').value=s.topbar||'';document.getElementById('b-badge').value=s.badge||'';
  document.getElementById('b-title').value=s.title||'';document.getElementById('b-sub').value=s.subtitle||'';
  document.getElementById('b-img').value=s.bannerImage||'';}
-async function saveBanner(){const settings={topbar:document.getElementById('b-topbar').value,badge:document.getElementById('b-badge').value,
+async function saveBanner(){const cur=await fetch('/api/orders?action=settings').then(r=>r.json()).catch(()=>({settings:{}}));const settings={...(cur.settings||{}),topbar:document.getElementById('b-topbar').value,badge:document.getElementById('b-badge').value,
  title:document.getElementById('b-title').value,subtitle:document.getElementById('b-sub').value,bannerImage:document.getElementById('b-img').value};
  const r=await fetch('/api/orders?action=save-settings',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({settings})});
  document.getElementById('b-msg').textContent=r.ok?'✅ Saved! Site refresh koro.':'❌ Save hoy nai';}
+
+let pays=[],settingsCache={};
+async function loadPays(){const d=await fetch('/api/orders?action=settings').then(r=>r.json());settingsCache=d.settings||{};
+ pays=settingsCache.pays&&settingsCache.pays.length?settingsCache.pays:[
+ {name:'bKash Personal',num:'01604553296',info:'Send Money to this number, then give the TrxID.',on:true},
+ {name:'Nagad Personal',num:'01604553296',info:'Send Money to this number, then give the TrxID.',on:true},
+ {name:'Rocket Personal',num:'019436117593',info:'Send Money to this number, then give the TrxID.',on:true},
+ {name:'Binance Pay',num:'994199767',info:'Pay to this Pay ID, then give the Order ID.',on:true}];renderPaysAdmin();}
+function renderPaysAdmin(){document.getElementById('paylist').innerHTML=pays.map((p,i)=>`
+ <div class="card"><input value="${p.name}" onchange="pays[${i}].name=this.value" placeholder="Name">
+ <input value="${p.num}" onchange="pays[${i}].num=this.value" placeholder="Number / Pay ID"><br><br>
+ <input value="${p.info||''}" onchange="pays[${i}].info=this.value" placeholder="Instruction" style="width:95%"><br>
+ <label><input type="checkbox" ${p.on?'checked':''} onchange="pays[${i}].on=this.checked" style="width:auto"> On</label>
+ <button style="background:#c0392b" onclick="pays.splice(${i},1);renderPaysAdmin()">🗑️ Delete</button></div>`).join('');}
+function addPay(){pays.push({name:'New Method',num:'',info:'',on:true});renderPaysAdmin();}
+async function savePays(){settingsCache.pays=pays;
+ const r=await fetch('/api/orders?action=save-settings',{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify({settings:settingsCache})});
+ document.getElementById('pay-msg').textContent=r.ok?'✅ Saved! Checkout e dekhabe.':'❌ Save hoy nai';}
 </script></body></html>
